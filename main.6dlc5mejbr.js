@@ -182,7 +182,8 @@ let sucrase = null;
 
 async function ejecutar() {
   if (!ultimo || ultimo.error || $('ejecutar').disabled) return;
-  const cod = ultimo.codigo, l = ultimo.modelo && (a === 's2k' || a === 'e2k') ? a : a;
+  const l = ultimo.modelo && (a === 's2k' || a === 'e2k') ? a : a;
+  const cod = (l === 'js' || l === 'ts' || l === 'python') && W.Expandir ? W.Expandir(l, ultimo.codigo) : ultimo.codigo;   // from hekatan import… → las ayudas
   const ej = INFO[l].ejecuta;
   if (l === 'html') {
     $('resultado').hidden = false; $('rmotor').textContent = 'HTML · página aislada (sandbox)';
