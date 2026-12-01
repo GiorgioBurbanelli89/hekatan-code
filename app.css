@@ -117,3 +117,37 @@ button[disabled] { opacity: .45; cursor: default; }
   .editor .cm-scroller { font-size: 15px; }
   button, select { min-height: 40px; }
 }
+
+/* ---- conversión de scripts (1-dic-2026) ---- */
+.enlace { color: var(--oro); text-decoration: none; font-size: 13px; padding: 6px 8px; border: 1px solid var(--borde); border-radius: 6px; white-space: nowrap; }
+.enlace:hover { border-color: var(--oro); }
+.detectado { color: var(--tenue); font-size: 11px; border: 1px solid var(--borde); border-radius: 10px; padding: 1px 8px; }
+.detectado:empty { display: none; }
+.panel.izq { position: relative; }
+.soltar { position: absolute; inset: 44px 0 0 0; display: flex; align-items: center; justify-content: center; background: rgba(230, 196, 99, .14); border: 2px dashed var(--oro); color: var(--oro); font-size: 18px; pointer-events: none; z-index: 5; }
+.soltar[hidden] { display: none; }
+.avisos { padding: 6px 10px; font-size: 12.5px; background: rgba(230, 196, 99, .12); border-bottom: 1px solid var(--borde); color: var(--texto); max-height: 30%; overflow: auto; }
+.avisos[hidden] { display: none; }
+.avisos div + div { margin-top: 3px; }
+.ejec button { min-width: 38px; }
+.etiqueta.pie { max-width: none; text-align: left; padding: 3px 10px; border-top: 1px solid var(--borde); background: var(--panel); }
+#v-comparar { overflow: auto; }
+.veredicto { padding: 8px 12px; font-weight: 600; border-bottom: 1px solid var(--borde); }
+.veredicto.bien { color: #6fbf4a; }
+.veredicto.mal { color: var(--rojo); }
+.dos { flex: 1; display: grid; grid-template-columns: 1fr 1fr; min-height: 0; }
+.lado { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-right: 1px solid var(--borde); }
+.lado:last-child { border-right: 0; }
+.lado h4 { margin: 0; padding: 4px 10px; font: 600 12px "Segoe UI", sans-serif; color: var(--oro); background: var(--panel); border-bottom: 1px solid var(--borde); }
+.lado pre { margin: 0; padding: 6px 10px; flex: 1; overflow: auto; font: 12.5px/1.45 Consolas, monospace; white-space: pre-wrap; background: var(--editor); }
+.pie-comparar { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-top: 1px solid var(--borde); background: var(--panel); flex-wrap: wrap; }
+optgroup { color: var(--oro); }
+optgroup option { color: var(--texto); }
+@media (max-width: 800px) {
+  .enlace { font-size: 12px; padding: 6px; }
+  .dos { grid-template-columns: 1fr; }
+  .lado { border-right: 0; border-bottom: 1px solid var(--borde); min-height: 140px; }
+  .tit { padding: 4px 8px; }
+  .vistas button { padding: 4px 8px; }
+  #abrir { flex: 0 0 auto; }
+}

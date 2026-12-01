@@ -4,82 +4,97 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
   <title>Hekatan Code</title>
-  <meta name="description" content="Hekatan Code: escribe una hoja de cálculo o un programa y léelo en 21 formas (matemática, C, C++, Fortran, Rust, Python, JavaScript, MATLAB, LISP, Calcpad, HTML…). Conversión y ejecución en el navegador.">
-  <meta property="og:title" content="Hekatan Code — una hoja, 21 formas">
-  <meta property="og:description" content="La misma hoja de cálculo en matemática, C, C++, Fortran, Rust, Python, JavaScript, MATLAB, LISP, Calcpad y más. Convierte y ejecuta en el navegador.">
+  <meta name="description" content="Hekatan Code: pega un script (Python, MATLAB, JavaScript, C++, Fortran, Rust, LISP) y conviértelo a otro lenguaje; ejecútalo y compara las salidas en el navegador. También una hoja de cálculo en 21 formas.">
+  <meta property="og:title" content="Hekatan Code — convierte scripts entre lenguajes">
+  <meta property="og:description" content="Python ↔ MATLAB ↔ JavaScript ↔ C++ ↔ Fortran ↔ Rust ↔ LISP: pega, convierte, ejecuta y compara los números en el navegador.">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#14110a">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='f' cx='50%25' cy='40%25' r='70%25'%3E%3Cstop offset='0' stop-color='%23241d10'/%3E%3Cstop offset='.6' stop-color='%2314110a'/%3E%3Cstop offset='1' stop-color='%230b0906'/%3E%3C/radialGradient%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff3c4'/%3E%3Cstop offset='.5' stop-color='%23f2cf5e'/%3E%3Cstop offset='1' stop-color='%23c9972f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url%28%23f%29'/%3E%3Ctext x='32' y='44' font-family='Consolas%2Cmonospace' font-size='30' font-weight='bold' text-anchor='middle' fill='url%28%23g%29'%3E%7B%7D%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="app.css?v=a922e65ef1">
-  <link href="_framework/dotnet.oibd5nbe7r.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-cHMhHzAmkKLdwRCZu16fZ8yvUdJtnKp/uZ97UTWTffc=" />
+  <link rel="stylesheet" href="app.css?v=d6ed94182e">
+  <link href="_framework/dotnet.pgh20z4v42.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-F89nonfkRZ+CWPQtOpsrmaGIoSYF0o67Xdy8j6g+VuI=" />
   <script type="importmap">{
   "imports": {
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.maees82fbx.js",
-    "./_framework/dotnet.js": "./_framework/dotnet.oibd5nbe7r.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.pgh20z4v42.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.r2kbxkuujc.js",
     "./lib/cm.js": "./lib/cm.6v6ut1zodi.js",
     "./lib/sucrase.js": "./lib/sucrase.ga2uqs20es.js",
-    "./main.js": "./main.6dlc5mejbr.js"
+    "./main.js": "./main.27w1wrfrxw.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/dotnet.js": "sha256-cHMhHzAmkKLdwRCZu16fZ8yvUdJtnKp/uZ97UTWTffc=",
+    "./_framework/dotnet.js": "sha256-F89nonfkRZ+CWPQtOpsrmaGIoSYF0o67Xdy8j6g+VuI=",
     "./_framework/dotnet.native.js": "sha256-IiQwLuhE3M7x6FTMSGMHhi8J+5uvJHsuoXO3rrDDqQ8=",
     "./_framework/dotnet.native.maees82fbx.js": "sha256-IiQwLuhE3M7x6FTMSGMHhi8J+5uvJHsuoXO3rrDDqQ8=",
-    "./_framework/dotnet.oibd5nbe7r.js": "sha256-cHMhHzAmkKLdwRCZu16fZ8yvUdJtnKp/uZ97UTWTffc=",
+    "./_framework/dotnet.pgh20z4v42.js": "sha256-F89nonfkRZ+CWPQtOpsrmaGIoSYF0o67Xdy8j6g+VuI=",
     "./_framework/dotnet.runtime.js": "sha256-YyudibIWETMKrLb+nAZdJ+xDY7HY6BWf6s32UAdcvCU=",
     "./_framework/dotnet.runtime.r2kbxkuujc.js": "sha256-YyudibIWETMKrLb+nAZdJ+xDY7HY6BWf6s32UAdcvCU=",
     "./lib/cm.6v6ut1zodi.js": "sha256-Qo/Rf+jsOQMu3s+kuApxKZrQVv2BcTNG504DqIqUFgg=",
     "./lib/cm.js": "sha256-Qo/Rf+jsOQMu3s+kuApxKZrQVv2BcTNG504DqIqUFgg=",
     "./lib/sucrase.ga2uqs20es.js": "sha256-GNG1X1nKHy5mfslxobkc3iaeoRE0j6m6PIZSdYSUq/4=",
     "./lib/sucrase.js": "sha256-GNG1X1nKHy5mfslxobkc3iaeoRE0j6m6PIZSdYSUq/4=",
-    "./main.6dlc5mejbr.js": "sha256-1itUbhPbFqz/ngS5xgMurG716R9WGwSEzceQ1uiH3Ns=",
-    "./main.js": "sha256-1itUbhPbFqz/ngS5xgMurG716R9WGwSEzceQ1uiH3Ns="
+    "./main.27w1wrfrxw.js": "sha256-PnVY6qUObvM0wYc6QJFq6FU5H8A2CtdBHFp3H4i/puQ=",
+    "./main.js": "sha256-PnVY6qUObvM0wYc6QJFq6FU5H8A2CtdBHFp3H4i/puQ="
   }
 }</script>
-  <script type="module" src="main.6dlc5mejbr.js"></script>
+  <script type="module" src="main.27w1wrfrxw.js"></script>
 </head>
 <body>
   <div class="carga" id="carga"><div><b class="oro">Hekatan Code</b><br><span>cargando el núcleo (C# en WebAssembly)…</span></div></div>
 
   <header class="cab">
-    <div class="marca"><span class="oro">Hekatan</span> <span class="code">Code</span><span class="lema">una hoja · 21 formas · beta (en desarrollo)</span></div>
+    <div class="marca"><span class="oro">Hekatan</span> <span class="code">Code</span><span class="lema">pega un script · elige el lenguaje · ejecuta y compara · beta</span></div>
     <div class="acciones">
+      <a class="enlace" href="cobertura.html" target="_blank" rel="noopener" title="Qué se puede convertir y con qué resultado">¿Qué convierte?</a>
       <select id="ejemplos" aria-label="Ejemplos"><option value="">Ejemplos…</option></select>
-      <button id="compartir" title="Copiar un enlace con esta hoja">🔗 Compartir</button>
+      <button id="compartir" title="Copiar un enlace con este texto" aria-label="Compartir">🔗</button>
       <button id="tema" title="Tema claro / oscuro" aria-label="Cambiar tema">◐</button>
     </div>
   </header>
 
   <div class="barra">
-    <label>escribo en <select id="de"></select></label>
-    <button id="cambiar" title="Intercambiar: el resultado pasa a ser lo que escribo">⇄</button>
-    <label>resultado como <select id="a"></select></label>
+    <label>de <select id="de" aria-label="Lenguaje de lo que escribo"></select></label>
+    <button id="cambiar" title="Intercambiar: el resultado pasa a ser lo que escribo" aria-label="Intercambiar">⇄</button>
+    <label>a <select id="a" aria-label="Lenguaje del resultado"></select></label>
+    <button id="abrir" title="Abrir un archivo (.py, .m, .js, .cpp, .f90, .rs, .lisp…) — o arrástralo al editor">📂 Abrir</button>
+    <input type="file" id="archivo" hidden>
   </div>
 
   <nav class="pestanas-movil" id="pestanas-movil">
-    <button data-p="izq" class="on">Escribo</button>
-    <button data-p="der">Resultado</button>
+    <button data-p="izq">Escribo</button>
+    <button data-p="der" class="on">Resultado</button>
   </nav>
 
   <main class="paneles" id="paneles">
-    <section class="panel izq on" id="panel-izq">
-      <div class="tit"><span id="tit-de">matemática</span></div>
+    <section class="panel izq" id="panel-izq">
+      <div class="tit"><span id="tit-de">matemática</span><small class="detectado" id="detectado"></small></div>
       <div class="editor" id="editor"></div>
+      <div class="soltar" id="soltar" hidden>Suelta el archivo aquí</div>
     </section>
-    <section class="panel der" id="panel-der">
+    <section class="panel der on" id="panel-der">
       <div class="tit">
         <div class="vistas" role="tablist">
           <button data-v="texto" class="on" role="tab">Código</button>
+          <button data-v="comparar" role="tab" title="Ejecuta el original y el convertido y compara los números">Comparar</button>
           <button data-v="render" role="tab">Renderizado</button>
-          <button data-v="todas" role="tab">Todas las formas</button>
+          <button data-v="todas" role="tab">Todas</button>
         </div>
         <div class="ejec">
-          <span class="etiqueta" id="etiqueta"></span>
+          <button id="copiar" title="Copiar el resultado" aria-label="Copiar">📋</button>
+          <button id="descargar" title="Descargar con su extensión" aria-label="Descargar">⬇</button>
           <button id="ejecutar" class="primario" title="Ejecutar el resultado (Ctrl+Enter)">▶ Ejecutar</button>
         </div>
       </div>
+      <div class="avisos" id="avisos" hidden></div>
       <div class="vista on" id="v-texto"><div class="editor" id="salida-cod"></div></div>
+      <div class="vista" id="v-comparar">
+        <div class="veredicto" id="veredicto">Pulsa «Comparar» para ejecutar el original y el convertido.</div>
+        <div class="dos">
+          <div class="lado"><h4 id="c-tit-de">original</h4><pre id="c-de"></pre></div>
+          <div class="lado"><h4 id="c-tit-a">convertido</h4><pre id="c-a"></pre></div>
+        </div>
+        <div class="pie-comparar"><button id="comparar" class="primario">⇆ Ejecutar los dos y comparar</button><span class="etiqueta" id="etiqueta-c"></span></div>
+      </div>
       <div class="vista" id="v-render"><iframe id="render" sandbox="allow-scripts" title="Renderizado"></iframe></div>
       <div class="vista" id="v-todas"><div class="todas" id="todas"></div></div>
       <div class="resultado" id="resultado" hidden>
@@ -87,6 +102,7 @@
         <pre id="rtexto"></pre>
         <iframe id="rhtml" sandbox="allow-scripts" title="Resultado HTML" hidden></iframe>
       </div>
+      <div class="etiqueta pie" id="etiqueta"></div>
     </section>
   </main>
 

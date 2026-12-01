@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qué convierte Hekatan Code</title>
+<meta name="description" content="Qué se puede convertir con Hekatan Code: tabla de cobertura medida compilando y ejecutando de verdad.">
+<style>
+:root { --bg:#14110a; --panel:#1c1810; --borde:#3a3226; --texto:#e8e2d4; --tenue:#a89f8c; --oro:#e6c463; --ok:#2f5d1e; --okt:#c9f0b0; --mal:#5d1e1e; --malt:#f4b6b0; --medio:#5a4a14; --mediot:#f5e3a3; color-scheme: dark; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg:#ede6d3; --panel:#e3dbc5; --borde:#c7bc9f; --texto:#2a2418; --tenue:#6e664f; --oro:#8a6212; --ok:#cfe8c0; --okt:#1d4a0c; --mal:#f2c9c4; --malt:#7a1a12; --medio:#efe0a8; --mediot:#5a4510; color-scheme: light; } }
+:root[data-theme="light"] { --bg:#ede6d3; --panel:#e3dbc5; --borde:#c7bc9f; --texto:#2a2418; --tenue:#6e664f; --oro:#8a6212; --ok:#cfe8c0; --okt:#1d4a0c; --mal:#f2c9c4; --malt:#7a1a12; --medio:#efe0a8; --mediot:#5a4510; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--texto); font: 15px/1.55 "Segoe UI", Roboto, system-ui, sans-serif; }
+main { max-width: 1000px; margin: 0 auto; padding: 18px 16px 40px; }
+h1 { font: 700 26px Georgia, serif; color: var(--oro); margin: 6px 0 4px; }
+h2 { font-size: 18px; color: var(--oro); margin: 26px 0 8px; }
+p, li { max-width: 72ch; }
+.tenue { color: var(--tenue); }
+.grande { font-size: 34px; font-weight: 700; color: var(--oro); }
+.cifras { display: flex; gap: 14px; flex-wrap: wrap; margin: 12px 0; }
+.cifra { background: var(--panel); border: 1px solid var(--borde); border-radius: 10px; padding: 10px 16px; min-width: 200px; }
+.envuelve { overflow-x: auto; border: 1px solid var(--borde); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--borde); text-align: center; white-space: nowrap; }
+th { background: var(--panel); font-weight: 600; }
+tr th:first-child { text-align: left; }
+td.ok { background: var(--ok); color: var(--okt); }
+td.mal { background: var(--mal); color: var(--malt); }
+td.medio { background: var(--medio); color: var(--mediot); }
+td.na { color: var(--tenue); }
+td.pct { font-weight: 700; }
+a { color: var(--oro); }
+code { font-family: Consolas, monospace; background: var(--panel); padding: 1px 5px; border-radius: 4px; }
+ul.dos { columns: 2; column-gap: 28px; }
+@media (max-width: 700px) { ul.dos { columns: 1; } h1 { font-size: 22px; } .cifra { min-width: 0; flex: 1; } }
+</style></head>
+<body><main>
+<p><a href="./">← volver a Hekatan Code</a></p>
+<h1>¿Qué se puede convertir?</h1>
+<p>Hekatan Code lee un script escrito a mano en <b>Python</b> (con o sin numpy), <b>MATLAB/Octave</b>, <b>JavaScript/TypeScript</b>, <b>C/C++</b>, <b>Fortran</b>, <b>Rust</b> o <b>Common Lisp</b> y lo escribe en cualquiera de los otros. La medida no es «se ve parecido»: cada script original y cada traducción se <b>compilan y ejecutan de verdad</b> (g++, gfortran, rustc, sbcl, octave, python, node) y se comparan <b>todos los números impresos a 10⁻¹⁰</b>.</p>
+<div class="cifras">
+  <div class="cifra"><div class="tenue">antes (por la hoja)</div><div class="grande">0/252</div><div class="tenue">0 % de los pares</div></div>
+  <div class="cifra"><div class="tenue">ahora (traductor de scripts)</div><div class="grande">252/252</div><div class="tenue">100 % de los pares</div></div>
+</div>
+<h2>Ahora</h2>
+<p class="tenue">Cada celda: scripts que dan la misma salida / scripts probados (pasa el ratón para ver por qué falla uno).</p>
+<div class="envuelve"><table><tr><th>origen ↓ / destino →</th><th>Python</th><th>MATLAB</th><th>JavaScript</th><th>C++</th><th>Fortran</th><th>Rust</th><th>LISP</th><th>Octave</th><th>TypeScript</th><th>total</th></tr><tr><th>Python</th><td class="na">—</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="pct">100%</td></tr><tr><th>MATLAB</th><td class="ok" title="">6/6</td><td class="na">—</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="pct">100%</td></tr><tr><th>JavaScript</th><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="na">—</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="pct">100%</td></tr><tr><th>C++</th><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="na">—</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="pct">100%</td></tr><tr><th>Fortran</th><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="na">—</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="pct">100%</td></tr><tr><th>Rust</th><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="na">—</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="pct">100%</td></tr><tr><th>LISP</th><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="na">—</td><td class="ok" title="">6/6</td><td class="ok" title="">6/6</td><td class="pct">100%</td></tr></table></div>
+<h2>Antes (1-dic-2026, el camino de la hoja)</h2>
+<div class="envuelve"><table><tr><th>origen ↓ / destino →</th><th>Python</th><th>MATLAB</th><th>JavaScript</th><th>C++</th><th>Fortran</th><th>Rust</th><th>LISP</th><th>Octave</th><th>TypeScript</th><th>total</th></tr><tr><th>Python</th><td class="na">—</td><td class="mal" title="integracion.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; matrices.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; newton.py: DISTINTO: imprime 12 números, el original 4; portico.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; q4.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; viga.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll">0/6</td><td class="mal" title="integracion.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; matrices.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; newton.py: DISTINTO: imprime 12 números, el original 4; portico.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; q4.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; viga.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll">0/6</td><td class="mal" title="integracion.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; matrices.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; newton.py: DISTINTO: imprime 12 números, el original 4; portico.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; q4.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; viga.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll">0/6</td><td class="mal" title="integracion.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; matrices.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; newton.py: DISTINTO: imprime 12 números, el original 4; portico.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; q4.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; viga.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll">0/6</td><td class="mal" title="integracion.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; matrices.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; newton.py: DISTINTO: imprime 12 números, el original 4; portico.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; q4.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; viga.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll">0/6</td><td class="mal" title="integracion.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; matrices.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; newton.py: DISTINTO: imprime 12 números, el original 4; portico.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; q4.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; viga.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll">0/6</td><td class="mal" title="integracion.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; matrices.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; newton.py: DISTINTO: imprime 12 números, el original 4; portico.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; q4.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; viga.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll">0/6</td><td class="mal" title="integracion.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; matrices.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; newton.py: DISTINTO: imprime 12 números, el original 4; portico.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; q4.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll; viga.py: NO TRADUCE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the coll">0/6</td><td class="pct">0%</td></tr><tr><th>MATLAB</th><td class="mal" title="integracion.m: FALLA AL CORRER (rc=1): Traceback (most recent call last):
+  File &quot;C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-m; matrices.m: FALLA AL CORRER (rc=1): Traceback (most recent call last):
+  File &quot;C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-m; newton.m: FALLA AL CORRER (rc=1): Traceback (most recent call last):
+  File &quot;C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-m; portico.m: FALLA AL CORRER (rc=1): Traceback (most recent call last):
+  File &quot;C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-m; q4.m: DISTINTO: imprime 87 números, el original 11; viga.m: FALLA AL CORRER (rc=1): Traceback (most recent call last):
+  File &quot;C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-m">0/6</td><td class="na">—</td><td class="mal" title="integracion.m: FALLA AL CORRER (rc=1): tan-multi\Pruebas\conversion\salida_antes\integracion.m-js.js:15
+let x = (a + b) / 2 + (b - a) /; matrices.m: FALLA AL CORRER (rc=1): C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-multi\Pruebas\conversion\salida_antes\matric; newton.m: FALLA AL CORRER (rc=1): C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-multi\Pruebas\conversion\salida_antes\newton; portico.m: FALLA AL CORRER (rc=1): an-multi\Pruebas\conversion\salida_antes\portico.m-js.js:69
+let Kr = K[Math.round(libres) - 1][M; q4.m: DISTINTO: imprime 87 números, el original 11; viga.m: FALLA AL CORRER (rc=1): C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-multi\Pruebas\conversion\salida_antes\viga.m">0/6</td><td class="mal" title="integracion.m: COMPILA MAL: C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\p.cpp: In function &#x27;int main()&#x27;:
+C:\Users\j-b-j\AppData\L; matrices.m: DISTINTO: imprime 53 números, el original 9; newton.m: COMPILA MAL: C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\p.cpp: In function &#x27;int main()&#x27;:
+C:\Users\j-b-j\AppData\L; portico.m: COMPILA MAL: C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\p.cpp: In function &#x27;int main()&#x27;:
+C:\Users\j-b-j\AppData\L; q4.m: DISTINTO: imprime 87 números, el original 11; viga.m: COMPILA MAL: C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\p.cpp: In function &#x27;int main()&#x27;:
+C:\Users\j-b-j\AppData\L">0/6</td><td class="mal" title="integracion.m: DISTINTO: imprime 19 números, el original 4; matrices.m: DISTINTO: imprime 53 números, el original 9; newton.m: DISTINTO: imprime 10 números, el original 4; portico.m: DISTINTO: imprime 73 números, el original 5; q4.m: DISTINTO: imprime 87 números, el original 11; viga.m: DISTINTO: imprime 8 números, el original 36">0/6</td><td class="mal" title="integracion.m: COMPILA MAL: ut h: f64 = (b - a) / n;
+   |                                ^ help: a local variable with a similar name e; matrices.m: DISTINTO: imprime 44 números, el original 9; newton.m: COMPILA MAL: &quot;vswhere.exe&quot; no se reconoce como un comando interno o externo,
+programa o archivo por lotes ejecutable.
+er; portico.m: COMPILA MAL:  trait object
+
+error[E0605]: non-primitive cast: `Vec&lt;Vec&lt;f64&gt;&gt;` as `usize`
+  --&gt; C:\Users\j-b-j\AppData\Lo; q4.m: DISTINTO: imprime 87 números, el original 11; viga.m: COMPILA MAL: &quot;vswhere.exe&quot; no se reconoce como un comando interno o externo,
+programa o archivo por lotes ejecutable.
+er">0/6</td><td class="mal" title="integracion.m: FALLA AL CORRER (rc=1): 0CF6143}&gt; :VERBOSE NIL :PRINT NIL :IF-DOES-NOT-EXIST :ERROR :EXTERNAL-FORMAT :DEFAULT)
+12: ((FLE; matrices.m: DISTINTO: imprime 41 números, el original 9; newton.m: FALLA AL CORRER (rc=1): lisp&quot; {1100CF60E3}&gt; :VERBOSE NIL :PRINT NIL :IF-DOES-NOT-EXIST :ERROR :EXTERNAL-FORMAT :DEFAULT); portico.m: FALLA AL CORRER (rc=1): sp&quot; {1100CF60E3}&gt; :VERBOSE NIL :PRINT NIL :IF-DOES-NOT-EXIST :ERROR :EXTERNAL-FORMAT :DEFAULT)
+1; q4.m: FALLA AL CORRER (rc=1): .m-lisp.lisp&quot; {1100CF5F03}&gt; :VERBOSE NIL :PRINT NIL :IF-DOES-NOT-EXIST :ERROR :EXTERNAL-FORMAT :; viga.m: FALLA AL CORRER (rc=1): isp.lisp&quot; {1100CF60A3}&gt; :VERBOSE NIL :PRINT NIL :IF-DOES-NOT-EXIST :ERROR :EXTERNAL-FORMAT :DEFA">0/6</td><td class="mal" title="integracion.m: FALLA AL CORRER (rc=1): error: &#x27;k&#x27; undefined near line 13, column 36
+error: called from
+    prog at line 13 column 1
+; matrices.m: DISTINTO: imprime 51 números, el original 9; newton.m: FALLA AL CORRER (rc=1): error: &#x27;dx&#x27; undefined near line 12, column 9
+error: called from
+    prog at line 12 column 1
+; portico.m: DISTINTO: imprime 88 números, el original 5; q4.m: DISTINTO: imprime 83 números, el original 11; viga.m: FALLA AL CORRER (rc=1): error: &#x27;w&#x27; undefined near line 21, column 8
+error: called from
+    prog at line 21 column 1
+">0/6</td><td class="mal" title="integracion.m: FALLA AL CORRER (rc=1): C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\prog.ts:15
+let x         = (a + b) / 2 + (b - ; matrices.m: FALLA AL CORRER (rc=1): C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\prog.ts:57
+    v = mscale(1 / vnorm(w), w);
+  ; newton.m: FALLA AL CORRER (rc=1): C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\prog.ts:11
+x = x - dx;
+        ^
+
+ReferenceErr; portico.m: FALLA AL CORRER (rc=1): C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\prog.ts:69
+let Kr         = K[Math.round(libre; q4.m: DISTINTO: imprime 87 números, el original 11; viga.m: FALLA AL CORRER (rc=1): C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\prog.ts:16
+let x         = L * i / n;
+        ">0/6</td><td class="pct">0%</td></tr><tr><th>JavaScript</th><td class="mal" title="integracion.js: FALLA AL CORRER (rc=1): Traceback (most recent call last):
+  File &quot;C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-m; matrices.js: FALLA AL CORRER (rc=1): Traceback (most recent call last):
+  File &quot;C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-m; newton.js: DISTINTO: imprime 8 números, el original 4; portico.js: FALLA AL CORRER (rc=1): Traceback (most recent call last):
+  File &quot;C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-m; q4.js: DISTINTO: imprime 25 números, el original 11; viga.js: FALLA AL CORRER (rc=1): Traceback (most recent call last):
+  File &quot;C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-m">0/6</td><td class="mal" title="integracion.js: FALLA AL CORRER (rc=1): error: &#x27;b&#x27; undefined near line 3, column 6
+error: called from
+    prog at line 3 column 1
+; matrices.js: FALLA AL CORRER (rc=1): error: &#x27;w&#x27; undefined near line 25, column 14
+error: called from
+    prog at line 25 column 1
+; newton.js: FALLA AL CORRER (rc=1): error: &#x27;f&#x27; undefined near line 14, column 8
+error: called from
+    prog at line 14 column 3
+; portico.js: FALLA AL CORRER (rc=1): error: &#x27;b&#x27; undefined near line 3, column 11
+error: called from
+    prog at line 3 column 1
+; q4.js: DISTINTO: imprime 25 números, el original 11; viga.js: FALLA AL CORRER (rc=1): error: &#x27;q&#x27; undefined near line 3, column 5
+error: called from
+    prog at line 3 column 1
+">0/6</td><td class="na">—</td><td class="mal" title="integracion.js: COMPILA MAL: C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\p.cpp: In function &#x27;int main()&#x27;:
+C:\Users\j-b-j\AppData\L; matrices.js: COMPILA MAL: C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\p.cpp: In function &#x27;int main()&#x27;:
+C:\Users\j-b-j\AppData\L; newton.js: DISTINTO: imprime 8 números, el original 4; portico.js: COMPILA MAL: C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\p.cpp: In function &#x27;int main()&#x27;:
+C:\Users\j-b-j\AppData\L; q4.js: DISTINTO: imprime 25 números, el original 11; viga.js: COMPILA MAL: e w = q * x * (pow(L, 3) - 2 * L * pow(x, 2) + pow(x, 3)) / (24 * E * I);
+      |                    ^
+C:\U">0/6</td><td class="mal" title="integracion.js: DISTINTO: imprime 9 números, el original 4; matrices.js: DISTINTO: imprime 31 números, el original 9; newton.js: DISTINTO: imprime 8 números, el original 4; portico.js: COMPILA MAL: l &#x27;n1&#x27; at (1) has no IMPLICIT type
+C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\p.f90:30:6:
+
+   30 |  ; q4.js: DISTINTO: imprime 25 números, el original 11; viga.js: COMPILA MAL: C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\p.f90:41:9:
+
+   41 |     r = w
+      |         1
+Error: S">0/6</td><td class="mal" title="integracion.js: COMPILA MAL:  with a similar name exists: `h`
+
+error[E0425]: cannot find value `b` in this scope
+  --&gt; C:\Users\j-b-j\Ap; matrices.js: DISTINTO: imprime 31 números, el original 9; newton.js: DISTINTO: imprime 8 números, el original 4; portico.js: COMPILA MAL: &quot;vswhere.exe&quot; no se reconoce como un comando interno o externo,
+programa o archivo por lotes ejecutable.
+er; q4.js: DISTINTO: imprime 25 números, el original 11; viga.js: COMPILA MAL: 2.0_f64) + (x).powf(3.0_f64)) / (24.0_f64 * E * I);
+  |                                                    ">0/6</td><td class="mal" title="integracion.js: FALLA AL CORRER (rc=1): F6143}&gt; :VERBOSE NIL :PRINT NIL :IF-DOES-NOT-EXIST :ERROR :EXTERNAL-FORMAT :DEFAULT)
+13: ((FLET ; matrices.js: DISTINTO: imprime 31 números, el original 9; newton.js: DISTINTO: imprime 8 números, el original 4; portico.js: FALLA AL CORRER (rc=1): &quot; {1100CF60E3}&gt; :VERBOSE NIL :PRINT NIL :IF-DOES-NOT-EXIST :ERROR :EXTERNAL-FORMAT :DEFAULT)
+23:; q4.js: DISTINTO: imprime 25 números, el original 11; viga.js: FALLA AL CORRER (rc=1): p.lisp&quot; {1100CF60D3}&gt; :VERBOSE NIL :PRINT NIL :IF-DOES-NOT-EXIST :ERROR :EXTERNAL-FORMAT :DEFAUL">0/6</td><td class="mal" title="integracion.js: FALLA AL CORRER (rc=1): error: &#x27;b&#x27; undefined near line 3, column 6
+error: called from
+    prog at line 3 column 1
+; matrices.js: FALLA AL CORRER (rc=1): error: &#x27;w&#x27; undefined near line 25, column 14
+error: called from
+    prog at line 25 column 1
+; newton.js: FALLA AL CORRER (rc=1): error: &#x27;f&#x27; undefined near line 14, column 8
+error: called from
+    prog at line 14 column 3
+; portico.js: FALLA AL CORRER (rc=1): error: &#x27;b&#x27; undefined near line 3, column 11
+error: called from
+    prog at line 3 column 1
+; q4.js: DISTINTO: imprime 25 números, el original 11; viga.js: FALLA AL CORRER (rc=1): error: &#x27;q&#x27; undefined near line 3, column 5
+error: called from
+    prog at line 3 column 1
+">0/6</td><td class="mal" title="integracion.js: FALLA AL CORRER (rc=1):  Math.exp(-b**2));
+    :                       ^^
+ 15 | console.log(&#x27;s =&#x27;, s);
+ 16 | x = a + i *; matrices.js: FALLA AL CORRER (rc=1): C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\prog.ts:28
+lam_n = vnorm(w) / vnorm(v);
+      ; newton.js: DISTINTO: imprime 8 números, el original 4; portico.js: FALLA AL CORRER (rc=1): C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\prog.ts:34
+    L = Math.sqrt(dx**2 + dy**2);
+ ; q4.js: DISTINTO: imprime 25 números, el original 11; viga.js: FALLA AL CORRER (rc=1): C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\prog.ts:2
+let w         = q * x * (L**3 - 2 * ">0/6</td><td class="pct">0%</td></tr><tr><th>C++</th><td class="mal" title="integracion.cpp: FALLA AL CORRER (rc=1): Traceback (most recent call last):
+  File &quot;C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-m; matrices.cpp: FALLA AL CORRER (rc=1): Traceback (most recent call last):
+  File &quot;C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-m; newton.cpp: DISTINTO: imprime 6 números, el original 4; portico.cpp: FALLA AL CORRER (rc=1): Traceback (most recent call last):
+  File &quot;C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-m; q4.cpp: FALLA AL CORRER (rc=1): Traceback (most recent call last):
+  File &quot;C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-m; viga.cpp: FALLA AL CORRER (rc=1): Traceback (most recent call last):
+  File &quot;C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-m">0/6</td><td class="mal" title="integracion.cpp: FALLA AL CORRER (rc=1): error: &#x27;b&#x27; undefined near line 3, column 6
+error: called from
+    prog at line 3 column 1
+; matrices.cpp: FALLA AL CORRER (rc=1): error: &#x27;A&#x27; undefined near line 3, column 10
+error: called from
+    prog at line 3 column 1
+; newton.cpp: FALLA AL CORRER (rc=1): error: &#x27;f&#x27; undefined near line 12, column 8
+error: called from
+    prog at line 12 column 3
+; portico.cpp: FALLA AL CORRER (rc=1): error: &#x27;x&#x27; undefined near line 3, column 10
+error: called from
+    prog at line 3 column 1
+; q4.cpp: FALLA AL CORRER (rc=1): error: &#x27;E&#x27; undefined near line 3, column 5
+error: called from
+    prog at line 3 column 1
+; viga.cpp: FALLA AL CORRER (rc=1): error: &#x27;q&#x27; undefined near line 3, column 5
+error: called from
+    prog at line 3 column 1
+">0/6</td><td class="mal" title="integracion.cpp: FALLA AL CORRER (rc=1): C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-multi\Pruebas\conversion\salida_antes\integr; matrices.cpp: FALLA AL CORRER (rc=1): C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-multi\Pruebas\conversion\salida_antes\matric; newton.cpp: DISTINTO: imprime 6 números, el original 4; portico.cpp: FALLA AL CORRER (rc=1): \Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-multi\Pruebas\conversion\salida_antes\portico.; q4.cpp: FALLA AL CORRER (rc=1): C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-multi\Pruebas\conversion\salida_antes\q4.cpp; viga.cpp: FALLA AL CORRER (rc=1): -j\Documents\Hekatan Calc 1.0.0\hekatan-multi\Pruebas\conversion\salida_antes\viga.cpp-js.js:2
+l">0/6</td><td class="na">—</td><td class="mal" title="integracion.cpp: DISTINTO: imprime 11 números, el original 4; matrices.cpp: COMPILA MAL: -j\AppData\Local\Temp\hkconv_s9jw5m4p\p.f90:15:30:
+
+   15 |     lam_n = norm2(w) / norm2(v)
+      |        ; newton.cpp: DISTINTO: imprime 6 números, el original 4; portico.cpp: COMPILA MAL: C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\p.f90:14:14:
+
+   14 |   do i = int(n - 1.0d0), 0, -1
+    ; q4.cpp: DISTINTO: imprime 2 números, el original 11; viga.cpp: DISTINTO: imprime 8 números, el original 36">0/6</td><td class="mal" title="integracion.cpp: COMPILA MAL:          ^ help: a local variable with a similar name exists: `h`
+
+error[E0425]: cannot find value `b` in t; matrices.cpp: DISTINTO: imprime 3 números, el original 9; newton.cpp: DISTINTO: imprime 6 números, el original 4; portico.cpp: COMPILA MAL:  usize) {
+   |                                                         ^^^^ cannot apply unary operator `-`; q4.cpp: COMPILA MAL: \Local\Temp\hkconv_s9jw5m4p\p.rs:3:18
+  |
+3 |     let c: f64 = E / (1.0_f64 - nu * nu);
+  |                ; viga.cpp: COMPILA MAL: 2.0_f64) + (x).powf(3.0_f64)) / (24.0_f64 * E * I);
+  |                                                    ">0/6</td><td class="mal" title="integracion.cpp: FALLA AL CORRER (rc=1): 163}&gt; :VERBOSE NIL :PRINT NIL :IF-DOES-NOT-EXIST :ERROR :EXTERNAL-FORMAT :DEFAULT)
+13: ((FLET SB; matrices.cpp: FALLA AL CORRER (rc=1): 100CF6143}&gt; :VERBOSE NIL :PRINT NIL :IF-DOES-NOT-EXIST :ERROR :EXTERNAL-FORMAT :DEFAULT)
+23: ((F; newton.cpp: DISTINTO: imprime 6 números, el original 4; portico.cpp: FALLA AL CORRER (rc=1): {1100CF6113}&gt; :VERBOSE NIL :PRINT NIL :IF-DOES-NOT-EXIST :ERROR :EXTERNAL-FORMAT :DEFAULT)
+19: (; q4.cpp: FALLA AL CORRER (rc=1): isp.lisp&quot; {1100CF60A3}&gt; :VERBOSE NIL :PRINT NIL :IF-DOES-NOT-EXIST :ERROR :EXTERNAL-FORMAT :DEFA; viga.cpp: FALLA AL CORRER (rc=1): lisp&quot; {1100CF60E3}&gt; :VERBOSE NIL :PRINT NIL :IF-DOES-NOT-EXIST :ERROR :EXTERNAL-FORMAT :DEFAULT)">0/6</td><td class="mal" title="integracion.cpp: FALLA AL CORRER (rc=1): error: &#x27;b&#x27; undefined near line 3, column 6
+error: called from
+    prog at line 3 column 1
+; matrices.cpp: FALLA AL CORRER (rc=1): error: &#x27;A&#x27; undefined near line 3, column 10
+error: called from
+    prog at line 3 column 1
+; newton.cpp: FALLA AL CORRER (rc=1): error: &#x27;f&#x27; undefined near line 12, column 8
+error: called from
+    prog at line 12 column 3
+; portico.cpp: FALLA AL CORRER (rc=1): error: &#x27;x&#x27; undefined near line 3, column 10
+error: called from
+    prog at line 3 column 1
+; q4.cpp: FALLA AL CORRER (rc=1): error: &#x27;E&#x27; undefined near line 3, column 5
+error: called from
+    prog at line 3 column 1
+; viga.cpp: FALLA AL CORRER (rc=1): error: &#x27;q&#x27; undefined near line 3, column 5
+error: called from
+    prog at line 3 column 1
+">0/6</td><td class="mal" title="integracion.cpp: FALLA AL CORRER (rc=1): C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\prog.ts:2
+let h         = (b - a) / n;
+       ; matrices.cpp: FALLA AL CORRER (rc=1): C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\prog.ts:17
+    lam_n = vnorm(w) / vnorm(v);
+  ; newton.cpp: DISTINTO: imprime 6 números, el original 4; portico.cpp: FALLA AL CORRER (rc=1): C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\prog.ts:9
+for (let i = Math.round(n - 1); i &gt;=; q4.cpp: FALLA AL CORRER (rc=1): C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\prog.ts:2
+let c         = E / (1 - nu * nu);
+ ; viga.cpp: FALLA AL CORRER (rc=1): C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\prog.ts:2
+let w         = q * x * (L**3 - 2 * ">0/6</td><td class="pct">0%</td></tr><tr><th>Fortran</th><td class="mal" title="integracion.f90: FALLA AL CORRER (rc=1): Traceback (most recent call last):
+  File &quot;C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-m; matrices.f90: FALLA AL CORRER (rc=1): Traceback (most recent call last):
+  File &quot;C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-m; newton.f90: DISTINTO: imprime 6 números, el original 4; portico.f90: FALLA AL CORRER (rc=1): Traceback (most recent call last):
+  File &quot;C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-m; q4.f90: FALLA AL CORRER (rc=1): Traceback (most recent call last):
+  File &quot;C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-m; viga.f90: DISTINTO: imprime 8 números, el original 36">0/6</td><td class="mal" title="integracion.f90: DISTINTO: imprime 13 números, el original 4; matrices.f90: FALLA AL CORRER (rc=1): error: &#x27;Ai&#x27; undefined near line 5, column 5
+error: called from
+    prog at line 5 column 1
+; newton.f90: FALLA AL CORRER (rc=1): error: &#x27;f&#x27; undefined near line 12, column 8
+error: called from
+    prog at line 12 column 3
+; portico.f90: FALLA AL CORRER (rc=1): error: &#x27;n2&#x27; undefined near line 15, column 8
+error: called from
+    prog at line 15 column 1
+; q4.f90: FALLA AL CORRER (rc=1): error: gp(0+1i): subscripts must be real (forgot to initialize i or j?)
+error: called from
+    p; viga.f90: DISTINTO: imprime 8 números, el original 36">0/6</td><td class="mal" title="integracion.f90: FALLA AL CORRER (rc=1): C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-multi\Pruebas\conversion\salida_antes\integr; matrices.f90: FALLA AL CORRER (rc=1): C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-multi\Pruebas\conversion\salida_antes\matric; newton.f90: DISTINTO: imprime 6 números, el original 4; portico.f90: FALLA AL CORRER (rc=1): cuments\Hekatan Calc 1.0.0\hekatan-multi\Pruebas\conversion\salida_antes\portico.f90-js.js:18
+le; q4.f90: FALLA AL CORRER (rc=1): C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-multi\Pruebas\conversion\salida_antes\q4.f90; viga.f90: DISTINTO: imprime 8 números, el original 36">0/6</td><td class="mal" title="integracion.f90: DISTINTO: imprime 19 números, el original 4; matrices.f90: COMPILA MAL: C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\p.cpp: In function &#x27;int main()&#x27;:
+C:\Users\j-b-j\AppData\L; newton.f90: DISTINTO: imprime 6 números, el original 4; portico.f90: COMPILA MAL: ;
+      |                                                  ^~
+      |                                      ; q4.f90: COMPILA MAL:       |                ^~
+C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\p.cpp:49:21: error: &#x27;xy&#x27; was no; viga.f90: DISTINTO: imprime 8 números, el original 36">0/6</td><td class="na">—</td><td class="mal" title="integracion.f90: COMPILA MAL: &quot;vswhere.exe&quot; no se reconoce como un comando interno o externo,
+programa o archivo por lotes ejecutable.
+er; matrices.f90: COMPILA MAL:  w: M = mscale(A, &amp;v);
+   |                       ^ help: a local variable with a similar name exists: `C`
+; newton.f90: DISTINTO: imprime 6 números, el original 4; portico.f90: COMPILA MAL:                                                   ^^ not found in this scope
+
+error[E0425]: cannot find val; q4.f90: COMPILA MAL: -j\AppData\Local\Temp\hkconv_s9jw5m4p\p.rs:33:51
+   |
+33 |     println!(&quot;K(r, r) = {}&quot;, K[(r) as usize - 1]; viga.f90: DISTINTO: imprime 8 números, el original 36">0/6</td><td class="mal" title="integracion.f90: DISTINTO: imprime 17 números, el original 4; matrices.f90: FALLA AL CORRER (rc=1): 100CF6143}&gt; :VERBOSE NIL :PRINT NIL :IF-DOES-NOT-EXIST :ERROR :EXTERNAL-FORMAT :DEFAULT)
+12: ((F; newton.f90: DISTINTO: imprime 6 números, el original 4; portico.f90: FALLA AL CORRER (rc=1): {1100CF6113}&gt; :VERBOSE NIL :PRINT NIL :IF-DOES-NOT-EXIST :ERROR :EXTERNAL-FORMAT :DEFAULT)
+14: (; q4.f90: FALLA AL CORRER (rc=1): isp.lisp&quot; {1100CF60A3}&gt; :VERBOSE NIL :PRINT NIL :IF-DOES-NOT-EXIST :ERROR :EXTERNAL-FORMAT :DEFA; viga.f90: DISTINTO: imprime 8 números, el original 36">0/6</td><td class="mal" title="integracion.f90: DISTINTO: imprime 13 números, el original 4; matrices.f90: FALLA AL CORRER (rc=1): error: &#x27;Ai&#x27; undefined near line 5, column 5
+error: called from
+    prog at line 5 column 1
+; newton.f90: FALLA AL CORRER (rc=1): error: &#x27;f&#x27; undefined near line 12, column 8
+error: called from
+    prog at line 12 column 3
+; portico.f90: FALLA AL CORRER (rc=1): error: &#x27;n2&#x27; undefined near line 15, column 8
+error: called from
+    prog at line 15 column 1
+; q4.f90: FALLA AL CORRER (rc=1): error: gp(0+1i): subscripts must be real (forgot to initialize i or j?)
+error: called from
+    p; viga.f90: DISTINTO: imprime 8 números, el original 36">0/6</td><td class="mal" title="integracion.f90: FALLA AL CORRER (rc=1): C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\prog.ts:5
+let pi         = pi;
+               ; matrices.f90: FALLA AL CORRER (rc=1): C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\prog.ts:11
+let x             = mscale(Ai, b);
+; newton.f90: DISTINTO: imprime 6 números, el original 4; portico.f90: FALLA AL CORRER (rc=1): C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\prog.ts:18
+let dx         = X[0][Math.round(n2; q4.f90: FALLA AL CORRER (rc=1): C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\prog.ts:26
+let xi         = gp[0][Math.round(i; viga.f90: DISTINTO: imprime 8 números, el original 36">0/6</td><td class="pct">0%</td></tr><tr><th>Rust</th><td class="mal" title="integracion.rs: FALLA AL CORRER (rc=1): Traceback (most recent call last):
+  File &quot;C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-m; matrices.rs: FALLA AL CORRER (rc=1): Traceback (most recent call last):
+  File &quot;C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-m; newton.rs: FALLA AL CORRER (rc=1): Traceback (most recent call last):
+  File &quot;C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-m; portico.rs: FALLA AL CORRER (rc=1): Traceback (most recent call last):
+  File &quot;C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-m; q4.rs: FALLA AL CORRER (rc=1): Traceback (most recent call last):
+  File &quot;C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-m; viga.rs: FALLA AL CORRER (rc=1): Traceback (most recent call last):
+  File &quot;C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-m">0/6</td><td class="mal" title="integracion.rs: FALLA AL CORRER (rc=1): error: &#x27;a&#x27; undefined near line 3, column 9
+error: called from
+    prog at line 3 column 1
+; matrices.rs: FALLA AL CORRER (rc=1): error: &#x27;a&#x27; undefined near line 6, column 13
+error: called from
+    prog at line 6 column 1
+; newton.rs: FALLA AL CORRER (rc=1): error: &#x27;f&#x27; undefined near line 12, column 8
+error: called from
+    prog at line 12 column 3
+; portico.rs: FALLA AL CORRER (rc=1): error: &#x27;b&#x27; undefined near line 3, column 9
+error: called from
+    prog at line 3 column 1
+; q4.rs: FALLA AL CORRER (rc=1): error: &#x27;g&#x27; undefined near line 15, column 8
+error: called from
+    prog at line 15 column 1
+; viga.rs: FALLA AL CORRER (rc=1): error: &#x27;q&#x27; undefined near line 3, column 5
+error: called from
+    prog at line 3 column 1
+">0/6</td><td class="mal" title="integracion.rs: FALLA AL CORRER (rc=1): Hekatan Calc 1.0.0\hekatan-multi\Pruebas\conversion\salida_antes\integracion.rs-js.js:8
+s = 0.5 ; matrices.rs: FALLA AL CORRER (rc=1): C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-multi\Pruebas\conversion\salida_antes\matric; newton.rs: FALLA AL CORRER (rc=1): C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-multi\Pruebas\conversion\salida_antes\newton; portico.rs: FALLA AL CORRER (rc=1): C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-multi\Pruebas\conversion\salida_antes\portic; q4.rs: FALLA AL CORRER (rc=1): C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-multi\Pruebas\conversion\salida_antes\q4.rs-; viga.rs: FALLA AL CORRER (rc=1): -b-j\Documents\Hekatan Calc 1.0.0\hekatan-multi\Pruebas\conversion\salida_antes\viga.rs-js.js:2
+">0/6</td><td class="mal" title="integracion.rs: COMPILA MAL: C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\p.cpp: In function &#x27;int main()&#x27;:
+C:\Users\j-b-j\AppData\L; matrices.rs: COMPILA MAL: uble&gt; &gt;&#x27; is not derived from &#x27;std::_Put_money&lt;_MoneyT&gt;&#x27;
+   70 |     cout &lt;&lt; &quot;r = &quot; &lt;&lt; r &lt;&lt; endl;
+      |   ; newton.rs: COMPILA MAL: C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\p.cpp: In function &#x27;int main()&#x27;:
+C:\Users\j-b-j\AppData\L; portico.rs: COMPILA MAL: 2 * n2, 2 * n2 + 1}};
+      |                         ^~
+      |                         y1
+C:\Users\j-b-j\; q4.rs: COMPILA MAL:                ^
+      |                    gp
+C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\p.cpp:42:2; viga.rs: COMPILA MAL: e w = q * x * (pow(l, 3) - 2 * l * pow(x, 2) + pow(x, 3)) / (24 * e * i);
+      |                    ^
+C:\U">0/6</td><td class="mal" title="integracion.rs: DISTINTO: imprime 10 números, el original 4; matrices.rs: COMPILA MAL: C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\p.f90:7:15:
+
+    7 |   call pm(&#x27;r&#x27;, r)
+      |           ; newton.rs: COMPILA MAL: C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\p.f90:22:11:
+
+   22 |   if (abs(d) &lt; 1d-14) then
+      | ; portico.rs: DISTINTO: imprime 63 números, el original 5; q4.rs: DISTINTO: imprime 118 números, el original 11; viga.rs: DISTINTO: imprime 8 números, el original 36">0/6</td><td class="na">—</td><td class="mal" title="integracion.rs: FALLA AL CORRER (rc=1): F6143}&gt; :VERBOSE NIL :PRINT NIL :IF-DOES-NOT-EXIST :ERROR :EXTERNAL-FORMAT :DEFAULT)
+13: ((FLET ; matrices.rs: DISTINTO: imprime 22 números, el original 9; newton.rs: FALLA AL CORRER (rc=1): sp&quot; {1100CF60E3}&gt; :VERBOSE NIL :PRINT NIL :IF-DOES-NOT-EXIST :ERROR :EXTERNAL-FORMAT :DEFAULT)
+1; portico.rs: FALLA AL CORRER (rc=1): &quot; {1100CF60E3}&gt; :VERBOSE NIL :PRINT NIL :IF-DOES-NOT-EXIST :ERROR :EXTERNAL-FORMAT :DEFAULT)
+11:; q4.rs: FALLA AL CORRER (rc=1): -lisp.lisp&quot; {1100CF6093}&gt; :VERBOSE NIL :PRINT NIL :IF-DOES-NOT-EXIST :ERROR :EXTERNAL-FORMAT :DE; viga.rs: FALLA AL CORRER (rc=1): p.lisp&quot; {1100CF60D3}&gt; :VERBOSE NIL :PRINT NIL :IF-DOES-NOT-EXIST :ERROR :EXTERNAL-FORMAT :DEFAUL">0/6</td><td class="mal" title="integracion.rs: FALLA AL CORRER (rc=1): error: &#x27;a&#x27; undefined near line 3, column 9
+error: called from
+    prog at line 3 column 1
+; matrices.rs: FALLA AL CORRER (rc=1): error: &#x27;a&#x27; undefined near line 6, column 13
+error: called from
+    prog at line 6 column 1
+; newton.rs: FALLA AL CORRER (rc=1): error: &#x27;f&#x27; undefined near line 12, column 8
+error: called from
+    prog at line 12 column 3
+; portico.rs: FALLA AL CORRER (rc=1): error: &#x27;b&#x27; undefined near line 3, column 9
+error: called from
+    prog at line 3 column 1
+; q4.rs: FALLA AL CORRER (rc=1): error: &#x27;g&#x27; undefined near line 15, column 8
+error: called from
+    prog at line 15 column 1
+; viga.rs: FALLA AL CORRER (rc=1): error: &#x27;q&#x27; undefined near line 3, column 5
+error: called from
+    prog at line 3 column 1
+">0/6</td><td class="mal" title="integracion.rs: FALLA AL CORRER (rc=1): ^
+  9 | console.log(&#x27;s =&#x27;, s);
+ 10 | let xg: number[] = [-Math.sqrt(3 / 5), 0, Math.sqrt(3 / 5)]; matrices.rs: FALLA AL CORRER (rc=1): C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\prog.ts:26
+lam_n = vnorm(w) / vnorm(v);
+      ; newton.rs: FALLA AL CORRER (rc=1): C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\prog.ts:18
+b = b - d;
+        ^
+
+ReferenceErro; portico.rs: FALLA AL CORRER (rc=1): C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\prog.ts:9
+let p         = k;
+                ^; q4.rs: FALLA AL CORRER (rc=1): C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\prog.ts:18
+let gp           = [-g, g];
+       ; viga.rs: FALLA AL CORRER (rc=1): C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\prog.ts:2
+let w         = q * x * (l**3 - 2 * ">0/6</td><td class="pct">0%</td></tr><tr><th>LISP</th><td class="mal" title="integracion.lisp: FALLA AL CORRER (rc=1): Traceback (most recent call last):
+  File &quot;C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-m; matrices.lisp: FALLA AL CORRER (rc=1): Traceback (most recent call last):
+  File &quot;C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-m; newton.lisp: FALLA AL CORRER (rc=1): Traceback (most recent call last):
+  File &quot;C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-m; portico.lisp: DISTINTO: imprime 0 números, el original 5; q4.lisp: FALLA AL CORRER (rc=1): Traceback (most recent call last):
+  File &quot;C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-m; viga.lisp: FALLA AL CORRER (rc=1):   File &quot;C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-multi\Pruebas\conversion\salida_ante">0/6</td><td class="mal" title="integracion.lisp: FALLA AL CORRER (rc=1): error: &#x27;i3&#x27; undefined near line 5, column 6
+error: called from
+    prog at line 5 column 1
+; matrices.lisp: FALLA AL CORRER (rc=1): error: &#x27;a&#x27; undefined near line 3, column 11
+error: called from
+    prog at line 3 column 1
+; newton.lisp: FALLA AL CORRER (rc=1): error: &#x27;x&#x27; undefined near line 3, column 6
+error: called from
+    prog at line 3 column 1
+; portico.lisp: DISTINTO: imprime 0 números, el original 5; q4.lisp: FALLA AL CORRER (rc=1): error: &#x27;s&#x27; undefined near line 5, column 6
+error: called from
+    prog at line 5 column 1
+; viga.lisp: FALLA AL CORRER (rc=1): error: syntax error near line 3, column 6 in file C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5">0/6</td><td class="mal" title="integracion.lisp: FALLA AL CORRER (rc=1): C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-multi\Pruebas\conversion\salida_antes\integr; matrices.lisp: FALLA AL CORRER (rc=1): C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-multi\Pruebas\conversion\salida_antes\matric; newton.lisp: FALLA AL CORRER (rc=1): C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-multi\Pruebas\conversion\salida_antes\newton; portico.lisp: DISTINTO: imprime 0 números, el original 5; q4.lisp: FALLA AL CORRER (rc=1): C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-multi\Pruebas\conversion\salida_antes\q4.lis; viga.lisp: FALLA AL CORRER (rc=1): C:\Users\j-b-j\Documents\Hekatan Calc 1.0.0\hekatan-multi\Pruebas\conversion\salida_antes\viga.l">0/6</td><td class="mal" title="integracion.lisp: COMPILA MAL: C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\p.cpp: In function &#x27;int main()&#x27;:
+C:\Users\j-b-j\AppData\L; matrices.lisp: COMPILA MAL: C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\p.cpp: In function &#x27;int main()&#x27;:
+C:\Users\j-b-j\AppData\L; newton.lisp: COMPILA MAL: C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\p.cpp: In function &#x27;int main()&#x27;:
+C:\Users\j-b-j\AppData\L; portico.lisp: DISTINTO: imprime 0 números, el original 5; q4.lisp: COMPILA MAL: C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\p.cpp: In function &#x27;int main()&#x27;:
+C:\Users\j-b-j\AppData\L; viga.lisp: COMPILA MAL: x
+C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\p.cpp:9:35: error: expected primary-expression before &#x27;">0/6</td><td class="mal" title="integracion.lisp: DISTINTO: imprime 7 números, el original 4; matrices.lisp: DISTINTO: imprime 0 números, el original 9; newton.lisp: DISTINTO: imprime 0 números, el original 4; portico.lisp: DISTINTO: imprime 0 números, el original 5; q4.lisp: DISTINTO: imprime 0 números, el original 11; viga.lisp: DISTINTO: imprime 0 números, el original 36">0/6</td><td class="mal" title="integracion.lisp: COMPILA MAL: &quot;vswhere.exe&quot; no se reconoce como un comando interno o externo,
+programa o archivo por lotes ejecutable.
+er; matrices.lisp: COMPILA MAL: b-j\AppData\Local\Temp\hkconv_s9jw5m4p\p.rs:5:26
+  |
+5 |     println!(&quot;c11 = {}&quot;, c11);
+  |                ; newton.lisp: COMPILA MAL: &quot;vswhere.exe&quot; no se reconoce como un comando interno o externo,
+programa o archivo por lotes ejecutable.
+er; portico.lisp: DISTINTO: imprime 0 números, el original 5; q4.lisp: COMPILA MAL: &quot;vswhere.exe&quot; no se reconoce como un comando interno o externo,
+programa o archivo por lotes ejecutable.
+er; viga.lisp: COMPILA MAL: &quot;vswhere.exe&quot; no se reconoce como un comando interno o externo,
+programa o archivo por lotes ejecutable.
+er">0/6</td><td class="na">—</td><td class="mal" title="integracion.lisp: FALLA AL CORRER (rc=1): error: &#x27;i3&#x27; undefined near line 5, column 6
+error: called from
+    prog at line 5 column 1
+; matrices.lisp: FALLA AL CORRER (rc=1): error: &#x27;a&#x27; undefined near line 3, column 11
+error: called from
+    prog at line 3 column 1
+; newton.lisp: FALLA AL CORRER (rc=1): error: &#x27;x&#x27; undefined near line 3, column 6
+error: called from
+    prog at line 3 column 1
+; portico.lisp: DISTINTO: imprime 0 números, el original 5; q4.lisp: FALLA AL CORRER (rc=1): error: &#x27;s&#x27; undefined near line 5, column 6
+error: called from
+    prog at line 5 column 1
+; viga.lisp: FALLA AL CORRER (rc=1): error: syntax error near line 3, column 6 in file C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5">0/6</td><td class="mal" title="integracion.lisp: FALLA AL CORRER (rc=1): C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\prog.ts:4
+console.log(&#x27;i3 =&#x27;, i3);
+           ; matrices.lisp: FALLA AL CORRER (rc=1): C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\prog.ts:4
+console.log(&#x27;c11 =&#x27;, c11);
+         ; newton.lisp: FALLA AL CORRER (rc=1): C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\prog.ts:2
+console.log(&#x27;x =&#x27;, x);
+             ; portico.lisp: DISTINTO: imprime 0 números, el original 5; q4.lisp: FALLA AL CORRER (rc=1): C:\Users\j-b-j\AppData\Local\Temp\hkconv_s9jw5m4p\prog.ts:4
+console.log(&#x27;s =&#x27;, s);
+             ; viga.lisp: FALLA AL CORRER (rc=1): og(&#x27;*wmax* =&#x27;, *wmax*);
+   :                         ^
+ 3 | console.log(&#x27;*wmax* =&#x27;, *wmax*);
+ 4 ">0/6</td><td class="pct">0%</td></tr></table></div>
+<h2>Los 6 scripts de prueba (en los 7 lenguajes)</h2>
+<ul><li><b>viga</b> — viga simplemente apoyada: funciones de varias líneas, for, if/else, f-strings / printf con formato</li><li><b>newton</b> — Newton-Raphson: while con dos condiciones, break, funciones, cos·cosh</li><li><b>integracion</b> — Simpson, trapecio y Gauss-Legendre 3: funciones con bucles, mod, vectores</li><li><b>q4</b> — K de un cuadrilátero Q4 (tensión plana): Gauss 2×2, J, B, BᵀDB, matrices 8×8</li><li><b>portico</b> — armadura de 3 barras: ensamblaje con grados de libertad, submatriz libre, solve (Gauss)</li><li><b>matrices</b> — sistema, determinante, inversa, A·Aᵀ, potencia para el mayor autovalor, norma</li></ul>
+<p class="tenue">Y las hojas reales de la validación de cáscaras (placa DKQ 12×12 e ITW con bucles de matrices): K igual a la referencia a 10⁻¹² en Python, JS, C++, Fortran, Rust y LISP.</p>
+<h2>Qué entiende</h2>
+<ul class="dos">
+<li>variables, enteros y reales (con la división entera de C/Fortran/Rust)</li>
+<li>funciones de varias líneas, con return; lambdas de una línea</li>
+<li>if / elif / else, for (range, a:b:c, for-each), while, break, continue</li>
+<li>vectores y matrices: literales, zeros/ones/eye, índices desde 0 o desde 1, end, rangos a:b, «:»</li>
+<li>producto matricial (@, *, matmul), traspuesta, inversa, solve (\), det, norma, dot, cross, producto exterior</li>
+<li>numpy (np.array, np.zeros, @, .T, np.linalg), math, Math, cmath, std::, f64::</li>
+<li>printf, fprintf, f-strings, format!, println!, toFixed, write con formato de Fortran, format de LISP</li>
+<li>funciones que modifican un arreglo (Python/JS) → en MATLAB lo devuelven: <code>K = f(K, …)</code></li>
+<li>nombres que chocan: Fortran y LISP no distinguen mayúsculas (E y e), palabras reservadas</li>
+</ul>
+<h2>Todavía no (⏳)</h2>
+<ul class="dos">
+<li>devolver varios valores (tuplas, [a, b] = f(…))</li>
+<li>comprensiones de listas generales y funciones anidadas (closures)</li>
+<li>clases, structs, diccionarios, cadenas como datos</li>
+<li>switch / match, do-while, goto</li>
+<li>arreglos de 3 o más dimensiones, números complejos</li>
+<li>C como destino (sí como origen)</li>
+</ul>
+<h2>Ejecutar en el navegador</h2>
+<p>JavaScript y TypeScript corren nativos (Web Worker); Python con Pyodide (numpy incluido); Rust, C++, Fortran, MATLAB y LISP con el <b>intérprete de Hekatan Code</b>, que lee ese lenguaje y lo ejecuta (sus números coinciden con los del compilador real en los 42 scripts). Para el compilador de verdad: Hekatan Code de escritorio.</p>
+</main></body></html>
